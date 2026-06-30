@@ -42,8 +42,8 @@ async function saveApiKey() {
     await settingsStore.updateSetting('deepseek_api_key_encrypted', arrayToBase64(encrypted));
     await settingsStore.updateSetting('api_key_iv', arrayToBase64(iv));
     await settingsStore.updateSetting('api_key_salt', arrayToBase64(salt));
-    // 不存储明文
-    await settingsStore.updateSetting('deepseek_api_key', null);
+    // 同时存储明文用于 API 调用（仅存本地浏览器，不上传服务器）
+    await settingsStore.updateSetting('deepseek_api_key', apiKeyInput.value.trim());
 
     showKeySetup.value = false;
     apiKeyInput.value = '';
@@ -73,6 +73,7 @@ async function clearKey() {
   await db.setSetting('deepseek_api_key_encrypted', null);
   await db.setSetting('api_key_iv', null);
   await db.setSetting('api_key_salt', null);
+  await db.setSetting('deepseek_api_key', null);
   showToast('API Key 已清除');
 }
 
