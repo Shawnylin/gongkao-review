@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#007AFF" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="公考复盘" />
+    <meta name="description" content="公务员考试备考复盘统计系统 — 错题管理、间隔重复、AI 分析" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#007AFF" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <title>公考复盘统计</title>
+
+    <!-- iOS Launch Screen 生成：npx pwa-asset-generator -->
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+    <script>
+      // 注册 Service Worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+
+      // iOS 安装引导
+      if (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.navigator.standalone) {
+        console.info('💡 点击 Safari 分享按钮 → 添加到主屏幕');
+      }
+    </script>
+  </body>
+</html>
